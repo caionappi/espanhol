@@ -1,0 +1,205 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0"/>
+  <title>Ejercicio - Presente de Indicativo</title>
+  <style>
+    body {
+      font-family: Arial, sans-serif;
+      max-width: 800px;
+      margin: 30px auto;
+      padding: 20px;
+      background-color: #f9f9f9;
+    }
+    h1 { color: #2c3e50; text-align: center; }
+    .ejercicio {
+      background: white;
+      padding: 20px;
+      margin: 15px 0;
+      border-radius: 8px;
+      box-shadow: 0 2px 5px rgba(0,0,0,0.1);
+    }
+    .frase {
+      font-size: 1.1em;
+      margin: 12px 0;
+    }
+    input[type="text"] {
+      padding: 8px;
+      font-size: 1em;
+      width: 180px;
+      margin: 0 10px;
+    }
+    button {
+      padding: 8px 16px;
+      font-size: 1em;
+      cursor: pointer;
+      background: #3498db;
+      color: white;
+      border: none;
+      border-radius: 5px;
+    }
+    button:hover { background: #2980b9; }
+    .resultado {
+      font-weight: bold;
+      margin-left: 15px;
+      min-width: 120px;
+      display: inline-block;
+    }
+    .correcto { color: #27ae60; }
+    .incorrecto { color: #c0392b; }
+    #puntuacion {
+      font-size: 1.3em;
+      text-align: center;
+      margin: 30px 0;
+      padding: 15px;
+      background: #ecf0f1;
+      border-radius: 8px;
+    }
+    .respuestas-finales {
+      margin-top: 40px;
+      padding: 20px;
+      background: #fff3cd;
+      border: 1px solid #ffeeba;
+      border-radius: 8px;
+    }
+  </style>
+</head>
+<body>
+
+<h1>TRABALHO DE ESPANHOL  <BR>FATEC Rio Preto - 2 Info - Noite<BR>
+  GRUPO: Leonardo, Caio, João Pedro, Luiz Gustavo<BR><BR></h1>
+  
+ <h2>Responde las preguntas utilizando verbos en tiempo presente.</h2>
+
+<div id="puntuacion">Puntuación: 0 / 9</div>
+
+<div class="ejercicio">
+  <div class="frase">a) Yo <input type="text" id="a" placeholder="conjugación"> más fuerte que él. (ser)</div>
+  <span class="resultado" id="res-a"></span>
+  <button onclick="verificar('a')">Verificar</button>
+</div>
+
+<div class="ejercicio">
+  <div class="frase">b) Tú <input type="text" id="b" placeholder="conjugación"> mi mejor amigo. (ser)</div>
+  <span class="resultado" id="res-b"></span>
+  <button onclick="verificar('b')">Verificar</button>
+</div>
+
+<div class="ejercicio">
+  <div class="frase">c) <input type="text" id="c" placeholder="conjugación"> mucha sed. (tener - yo)</div>
+  <span class="resultado" id="res-c"></span>
+  <button onclick="verificar('c')">Verificar</button>
+</div>
+
+<div class="ejercicio">
+  <div class="frase">d) Yo <input type="text" id="d" placeholder="conjugación"> al cine por la noche. (ir)</div>
+  <span class="resultado" id="res-d"></span>
+  <button onclick="verificar('d')">Verificar</button>
+</div>
+
+<div class="ejercicio">
+  <div class="frase">e) <input type="text" id="e" placeholder="conjugación"> sin dinero para volver a casa. (estar - nosotros)</div>
+  <span class="resultado" id="res-e"></span>
+  <button onclick="verificar('e')">Verificar</button>
+</div>
+
+<div class="ejercicio">
+  <div class="frase">f) Porque no <input type="text" id="f" placeholder="conjugación"> a mi casa por la tarde. (ir - tú)</div>
+  <span class="resultado" id="res-f"></span>
+  <button onclick="verificar('f')">Verificar</button>
+</div>
+
+<div class="ejercicio">
+  <div class="frase">g) ¿Qué <input type="text" id="g" placeholder="conjugación"> sobre los problemas actuales? (opinar - vosotros)</div>
+  <span class="resultado" id="res-g"></span>
+  <button onclick="verificar('g')">Verificar</button>
+</div>
+
+<div class="ejercicio">
+  <div class="frase">h) Ella <input type="text" id="h" placeholder="conjugación"> cinco lenguas diferentes. (hablar)</div>
+  <span class="resultado" id="res-h"></span>
+  <button onclick="verificar('h')">Verificar</button>
+</div>
+
+<div class="ejercicio">
+  <div class="frase">i) ¿Dónde <input type="text" id="i" placeholder="conjugación">? (ir - tú)</div>
+  <span class="resultado" id="res-i"></span>
+  <button onclick="verificar('i')">Verificar</button>
+</div>
+
+<button onclick="mostrarTodasRespuestas()" style="display:block; margin:30px auto; padding:12px 24px; font-size:1.2em;">
+  Ver todas las respuestas correctas
+</button>
+
+<div id="respuestas-finales" class="respuestas-finales" style="display:none;">
+  <h3>Respuestas correctas:</h3>
+  <ul>
+    <li>a) <strong>Soy</strong></li>
+    <li>b) <strong>Eres</strong></li>
+    <li>c) <strong>Tengo</strong></li>
+    <li>d) <strong>Voy</strong></li>
+    <li>e) <strong>Estamos</strong></li>
+    <li>f) <strong>Vas</strong></li>
+    <li>g) <strong>Opináis</strong></li>
+    <li>h) <strong>Habla</strong></li>
+    <li>i) <strong>Vas</strong></li>
+  </ul>
+</div>
+
+<script>
+  const respuestasCorrectas = {
+    a: "soy",
+    b: "eres",
+    c: "tengo",
+    d: "voy",
+    e: "estamos",
+    f: "vas",
+    g: "opináis",
+    h: "habla",
+    i: "vas"
+  };
+
+  let puntuacion = 0;
+  const total = 9;
+
+  function normalizar(texto) {
+    return texto.trim().toLowerCase()
+      .replace(/á/g, "a")
+      .replace(/é/g, "e")
+      .replace(/í/g, "i")
+      .replace(/ó/g, "o")
+      .replace(/ú/g, "u");
+  }
+
+  function verificar(letra) {
+    const input = document.getElementById(letra);
+    const resultado = document.getElementById("res-" + letra);
+    const valor = normalizar(input.value);
+    const correcto = normalizar(respuestasCorrectas[letra]);
+
+    if (valor === "") {
+      resultado.textContent = "";
+      return;
+    }
+
+    if (valor === correcto) {
+      resultado.textContent = "¡Correcto!";
+      resultado.className = "resultado correcto";
+      puntuacion = Math.min(puntuacion + 1, total);
+    } else {
+      resultado.textContent = "Incorrecto → " + respuestasCorrectas[letra];
+      resultado.className = "resultado incorrecto";
+    }
+
+    document.getElementById("puntuacion").textContent = 
+      `Puntuación: ${puntuacion} / ${total}`;
+  }
+
+  function mostrarTodasRespuestas() {
+    document.getElementById("respuestas-finales").style.display = "block";
+  }
+</script>
+
+</body>
+</html>
